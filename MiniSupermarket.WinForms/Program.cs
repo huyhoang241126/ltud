@@ -1,21 +1,14 @@
-namespace MiniSupermarket.WinForms;
-
-/// <summary>
-/// Lớp khởi chạy chính của ứng dụng Windows Forms Quản lý Siêu thị Mini.
-/// </summary>
-internal static class Program
+namespace MiniSupermarket.WinForms
 {
-    /// <summary>
-    /// Điểm bắt đầu chính (Main Entry Point) của ứng dụng.
-    /// </summary>
-    [STAThread]
-    private static void Main()
+    internal static class Program
     {
-        // Khởi tạo cấu hình mặc định cho ứng dụng WinForms (.NET 8)
-        ApplicationConfiguration.Initialize();
-
-        // Chạy FormMain làm màn hình khởi động chính
-        Application.Run(new FormMain());
+        [STAThread]
+        static void Main()
+        {
+            ApplicationConfiguration.Initialize();
+            Application.Run(new FormCategoryManagement());
+            // Đổi sang dòng dưới khi cần chạy nghiệm thu Form Quản lý Khách hàng:
+            // Application.Run(new FormCustomerManagement());
+        }
     }
 }
-

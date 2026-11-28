@@ -1,68 +1,31 @@
 # Hệ Thống Quản Lý Siêu Thị Mini (Mini-SuperMarket)
 
-Bài thực hành Buổi 1: Xây dựng Hệ thống Quản lý Siêu thị Mini (Backend Web API & WinForms Client) trên nền tảng **.NET 8.0**:
-- **MiniSupermarket.API**: ASP.NET Core Web API (.NET 8.0), quản lý Nhóm hàng (`Category`) và Khách hàng (`Customer`) lưu tạm trên RAM (`In-Memory List`), tích hợp Swagger UI (`Swashbuckle.AspNetCore`).
-- **MiniSupermarket.WinForms**: Windows Forms App (.NET 8.0), kết nối tới Web API bằng `HttpClient` và `System.Net.Http.Json`.
-
----
+Bài thực hành Buổi 1: Xây dựng Hệ thống Quản lý Siêu thị Mini (Backend & WinForms Client) với **.NET 8.0**:
+- **MiniSupermarket.API**: ASP.NET Core Web API (.NET 8.0), quản lý danh mục Nhóm hàng (`Category`) và Khách hàng (`Customer`) lưu tạm trên RAM (`In-Memory`), tích hợp Swagger UI (`Swashbuckle.AspNetCore`).
+- **MiniSupermarket.WinForms**: Windows Forms App (.NET 8.0), sử dụng `HttpClient` và `System.Net.Http.Json` để kết nối Web API.
 
 ## 1. Cấu trúc Solution
 
-```text
-Mini-SuperMarket-trandinhhuyhoang/
-├── Mini-SuperMarket-trandinhhuyhoang.sln
-├── .gitignore
-├── README.md
-├── MiniSupermarket.API/
-│   ├── Controllers/
-│   │   ├── CategoriesController.cs
-│   │   └── CustomersController.cs
-│   ├── Models/
-│   │   ├── Category.cs
-│   │   └── Customer.cs
-│   ├── Properties/
-│   │   └── launchSettings.json
-│   ├── MiniSupermarket.API.csproj
-│   └── Program.cs
-└── MiniSupermarket.WinForms/
-    ├── FormMain.cs / FormMain.Designer.cs
-    ├── FormCategoryManagement.cs / FormCategoryManagement.Designer.cs
-    ├── FormCustomerManagement.cs / FormCustomerManagement.Designer.cs
-    ├── MiniSupermarket.WinForms.csproj
-    └── Program.cs
-```
+- `MiniSupermarket.API`
+  - `Models/Category.cs`
+  - `Models/Customer.cs`
+  - `Controllers/CategoriesController.cs`
+  - `Controllers/CustomersController.cs`
+  - `Program.cs`
+- `MiniSupermarket.WinForms`
+  - `FormCategoryManagement.cs` / `FormCategoryManagement.Designer.cs`
+  - `FormCustomerManagement.cs` / `FormCustomerManagement.Designer.cs`
+  - `Program.cs`
 
----
+## 2. Cách chạy chương trình
 
-## 2. Danh sách API Endpoints (`https://localhost:7123`)
-
-### Phân hệ Nhóm hàng (`/api/categories`)
-- `GET /api/categories`: Lấy toàn bộ danh sách nhóm hàng
-- `GET /api/categories/{id}`: Lấy chi tiết nhóm hàng theo ID
-- `GET /api/categories/search?keyword=...`: Tìm kiếm nhóm hàng theo tên
-- `POST /api/categories`: Thêm mới nhóm hàng
-- `PUT /api/categories/{id}`: Cập nhật nhóm hàng
-- `DELETE /api/categories/{id}`: Xóa nhóm hàng
-
-### Phân hệ Khách hàng (`/api/customers`)
-- `GET /api/customers`: Lấy toàn bộ danh sách khách hàng
-- `GET /api/customers/{id}`: Lấy chi tiết khách hàng theo ID
-- `GET /api/customers/search?keyword=...`: Tìm kiếm theo Tên hoặc Số điện thoại
-- `POST /api/customers`: Thêm mới khách hàng (trả về `409 Conflict` nếu trùng số điện thoại)
-- `PUT /api/customers/{id}`: Cập nhật khách hàng
-- `DELETE /api/customers/{id}`: Xóa khách hàng
-
----
-
-## 3. Cách chạy chương trình
-
-1. **Chạy Web API (Terminal 1):**
+1. **Chạy Backend Web API:**
    ```bash
    dotnet run --project MiniSupermarket.API --launch-profile https
    ```
-   Mở Swagger UI tại: `https://localhost:7123/swagger`
+   Swagger UI: `https://localhost:7123/swagger`
 
-2. **Chạy WinForms Client (Terminal 2 - trên Windows):**
+2. **Chạy WinForms Client (trên Windows):**
    ```bash
    dotnet run --project MiniSupermarket.WinForms
    ```
